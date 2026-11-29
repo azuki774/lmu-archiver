@@ -15,10 +15,9 @@ function raceRows(race: Race): SessionResult[] {
 function positionsText(race: Race, key: "position" | "classPosition"): string {
   const rows = raceRows(race);
   if (rows.length === 0) return "—";
-  const label = key === "position" ? "P" : "C";
   const sizeKey = key === "position" ? "raceFieldSize" : "classFieldSize";
   return rows
-    .map(row => formatRank(row[key], row[sizeKey], label) ?? "DNF")
+    .map(row => formatRank(row[key], row[sizeKey], "P") ?? "DNF")
     .join(", ");
 }
 

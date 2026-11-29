@@ -127,6 +127,15 @@ func TestTrackStatsAvgPercentile(t *testing.T) {
 	if monza.Track != "Monza" || monza.Races != 3 || monza.Starts != 4 {
 		t.Fatalf("Monza aggregates changed: %+v", monza)
 	}
+	// Legacy (sizeless) and DNF rows still count toward the conventional
+	// aggregates: the sizeless win joins wins/podiums/average (2+1+1 over
+	// three positioned rows), while avgPercentile uses the sized rows only.
+	if monza.Overall.Wins != 2 || monza.Overall.Podiums != 3 {
+		t.Fatalf("Monza wins/podiums changed: %+v", monza.Overall)
+	}
+	if monza.Overall.AvgPosition == nil || *monza.Overall.AvgPosition != 4.0/3.0 || *monza.Overall.BestPosition != 1 {
+		t.Fatalf("Monza overall stats changed: %+v", monza.Overall)
+	}
 	if monza.AvgPercentile == nil || *monza.AvgPercentile != 62.5 {
 		t.Fatalf("Monza average percentile: %+v", monza.AvgPercentile)
 	}

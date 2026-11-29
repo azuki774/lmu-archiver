@@ -54,7 +54,7 @@ func TestOnlineCaptureAndOfflineReplay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Events != 25 || !result.RatingRecorded || result.SteamID != "mock-steam-id" {
+	if result.Events != 27 || !result.RatingRecorded || result.SteamID != "mock-steam-id" {
 		t.Fatalf("unexpected sync: %+v", result)
 	}
 	raw, err := os.ReadFile(filepath.Join(result.CapturePath, "profile.json"))
@@ -99,7 +99,7 @@ func TestOnlineCaptureAndOfflineReplay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(races) != 25 || races[0].Event.ID != "mock-event-001" || races[20].Event.ID != "mock-event-021" || races[24].Event.ID != "mock-event-025" || *races[0].Results[0].Position != 2 || *races[0].Results[0].BestLapUS != 99_835_000 {
+	if len(races) != 27 || races[0].Event.ID != "mock-event-001" || races[20].Event.ID != "mock-event-021" || races[24].Event.ID != "mock-event-025" || *races[0].Results[0].Position != 2 || *races[0].Results[0].BestLapUS != 99_835_000 {
 		t.Fatalf("wrong archived own results: %+v", races)
 	}
 	// A portable capture can rebuild another database without backdating to replay.

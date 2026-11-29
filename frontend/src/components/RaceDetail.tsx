@@ -133,7 +133,7 @@ export function RaceDetailCard({
             <tr key={`${row.sessionType}-${row.sessionNo}-${row.raceNo}`}>
               <td>{sessionLabel(row)}</td>
               <td>{formatRank(row.position, row.raceFieldSize, "P") ?? "—"}</td>
-              <td>{formatRank(row.classPosition, row.classFieldSize, "C") ?? "—"}</td>
+              <td>{formatRank(row.classPosition, row.classFieldSize, "P") ?? "—"}</td>
               <td>{formatPosition(row.gridPosition)}</td>
               <td>{formatPosition(row.classGridPosition)}</td>
               <td>{formatCount(row.completedLaps)}</td>

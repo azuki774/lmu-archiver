@@ -92,7 +92,7 @@ func TestCLIFileBackedSyncAndUpdates(t *testing.T) {
 	if err := json.Unmarshal(runCLI(syncArgs...), &initial); err != nil {
 		t.Fatal(err)
 	}
-	if initial.Events != 25 || initial.SteamID != "mock-steam-id" || !initial.RatingRecorded {
+	if initial.Events != 27 || initial.SteamID != "mock-steam-id" || !initial.RatingRecorded {
 		t.Fatalf("initial sync: %+v", initial)
 	}
 	var races []storage.Race
@@ -103,11 +103,15 @@ func TestCLIFileBackedSyncAndUpdates(t *testing.T) {
 		}
 	}
 	queryRaces()
-	if len(races) != 25 {
+	if len(races) != 27 {
 		t.Fatalf("initial races = %d", len(races))
 	}
 	for i, race := range races {
-		if race.Event.ID != fmt.Sprintf("mock-event-%03d", i+1) {
+		want := fmt.Sprintf("mock-event-%03d", i+1)
+		if i >= 25 { // mock-event-101 and later extend the page-2 fixtures.
+			want = fmt.Sprintf("mock-event-%03d", 76+i)
+		}
+		if race.Event.ID != want {
 			t.Fatalf("missing or repeated page boundary: index %d = %s", i, race.Event.ID)
 		}
 	}
@@ -168,11 +172,11 @@ func TestCLIFileBackedSyncAndUpdates(t *testing.T) {
 	if err := json.Unmarshal(runCLI(syncArgs...), &updated); err != nil {
 		t.Fatal(err)
 	}
-	if updated.Events != 26 || !updated.RatingRecorded {
+	if updated.Events != 28 || !updated.RatingRecorded {
 		t.Fatalf("updated sync: %+v", updated)
 	}
 	queryRaces()
-	if len(races) != 26 || races[0].Event.ID != "mock-event-026" || *races[0].Results[0].Position != 1 {
+	if len(races) != 28 || races[0].Event.ID != "mock-event-026" || *races[0].Results[0].Position != 1 {
 		t.Fatal("new race not imported or duplicates created")
 	}
 	if races[21].Event.ID != "mock-event-021" || races[21].Event.Title != "Corrected Mock Race" {
@@ -182,7 +186,7 @@ func TestCLIFileBackedSyncAndUpdates(t *testing.T) {
 	if err := json.Unmarshal(runCLI("sync", "--skip-download", "--input", updated.CapturePath, "--db", db, "--json"), &replay); err != nil {
 		t.Fatal(err)
 	}
-	if replay.Events != 26 || replay.RatingRecorded {
+	if replay.Events != 28 || replay.RatingRecorded {
 		t.Fatalf("replay duplicated data: %+v", replay)
 	}
 	var ratings []storage.RatingSnapshot
@@ -193,7 +197,7 @@ func TestCLIFileBackedSyncAndUpdates(t *testing.T) {
 		t.Fatalf("wrong rating history: %+v", ratings)
 	}
 	queryRaces()
-	if len(races) != 26 {
+	if len(races) != 28 {
 		t.Fatal("replay duplicated events")
 	}
 }
