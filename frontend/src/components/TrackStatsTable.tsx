@@ -37,7 +37,7 @@ export function TrackStatsTable({ stats }: { stats: TrackStats[] }) {
             <td>{row.overall.podiums}</td>
             <td>{formatAverage(row.overall.avgPosition)}</td>
             <td>{formatPosition(row.overall.bestPosition)}</td>
-            <td>{row.avgPercentile === null ? "—" : `上位${formatPercent(row.avgPercentile)}`}</td>
+            <td>{row.avgPercentile === null ? "—" : formatPercent(row.avgPercentile)}</td>
             <td>{row.class.wins}</td>
             <td>{row.class.podiums}</td>
             <td>{formatAverage(row.class.avgPosition)}</td>
