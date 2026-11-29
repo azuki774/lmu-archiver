@@ -58,7 +58,7 @@ The initial rating observation counts as a point; unchanged checks add no point.
 | Race | `results` | array of session-result objects |
 | Race | `referenceRating` | rating object or null |
 | Race | `followingRating` | rating object or null |
-| SessionResult | `raceFieldSize`, `classFieldSize` | integer or null; entrant counts captured at import |
+| SessionResult | `raceFieldSize`, `classFieldSize` | integer or null; race-session entrant counts captured at import |
 | Rating | `observedAt` | string (UTC RFC3339) |
 | Rating | `drElo`, `srRating` | number |
 | TrackStats | `track` | string |

@@ -3,45 +3,101 @@ package ingest
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/azuki774/lmu-archiver/internal/storage"
 )
 
 const ownEvent = `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[{"steamId":"self","name":"Same Name","class":"GT3","driverRank":{"elo":0,"rank":"Silver","tier":1,"progress":20},"driverRankAdjustment":1},{"steamId":"other","name":"Same Name"}],"race":{"sessionNo":"1","races":[{"results":[{"steamId":"other","name":"Same Name","position":"1"},{"steamId":"self","position":"2","classPosition":"1","gridPos":"","bestLapTime":"99.8350","finishTime":"1830.9375","Laps":18,"carNumber":"032","finishStatus":"Finished Normally"}]}]}}`
 
 func TestFieldSizesFromBlockResults(t *testing.T) {
-	event := `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[{"steamId":"self","name":"Same Name"}],"race":{"sessionNo":"1","races":[{"results":[%s]}]}}`
+	event := `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[%s],"race":{"sessionNo":"1","races":[%s]}}`
 	tests := []struct {
-		name      string
-		rows      string
-		raceSize  int
-		classSize int // -1 when the size must stay nil
+		name       string
+		drivers    string
+		blocks     string
+		raceSizes  []string // one entry per race block; "—" means nil
+		classSizes []string
 	}{
-		{name: "counts entrants of every class", rows: `{"steamId":"self","position":"1","carClass":"GT3"},{"steamId":"a","position":"2","carClass":"GT3"},{"steamId":"b","position":"3","carClass":"GT4"},{"steamId":"c","position":"4","carClass":"GT3"}`, raceSize: 4, classSize: 3},
-		{name: "classless rows keep no class size", rows: `{"steamId":"self","position":"1"},{"steamId":"a","position":"2"}`, raceSize: 2, classSize: -1},
+		{
+			// The class denominator counts drivers[], not result rows: only
+			// two rows carry carClass here, yet three drivers share GT3.
+			name:       "counts drivers sharing the tracked class",
+			drivers:    `{"steamId":"self","class":"GT3"},{"steamId":"a","class":"GT3"},{"steamId":"b","class":"GT4"},{"steamId":"c","class":"GT3"}`,
+			blocks:     `{"results":[{"steamId":"self","position":"1"},{"steamId":"a","position":"2","carClass":"GT3"},{"steamId":"b","position":"3","carClass":"GT4"},{"steamId":"c","position":"4","carClass":"GT3"}]}`,
+			raceSizes:  []string{"4"},
+			classSizes: []string{"3"},
+		},
+		{
+			name:       "counts DNF rows and totals each block",
+			drivers:    `{"steamId":"self","class":"GT3"},{"steamId":"a","class":"GT3"}`,
+			blocks:     `{"results":[{"steamId":"self","position":"1"},{"steamId":"a"}]},{"results":[{"steamId":"self","position":"1"},{"steamId":"a"},{"steamId":"b","position":"3"}]}`,
+			raceSizes:  []string{"2", "3"},
+			classSizes: []string{"2", "2"},
+		},
+		{
+			name:       "classless drivers keep no class size",
+			drivers:    `{"steamId":"self"},{"steamId":"a"}`,
+			blocks:     `{"results":[{"steamId":"self","position":"1"},{"steamId":"a","position":"2"}]}`,
+			raceSizes:  []string{"2"},
+			classSizes: []string{"—"},
+		},
+		{
+			name:       "falls back to the tracked row's class",
+			drivers:    `{"steamId":"self"},{"steamId":"a","class":"GT3"},{"steamId":"b","class":"GT4"}`,
+			blocks:     `{"results":[{"steamId":"self","position":"1","carClass":"GT3"},{"steamId":"a","position":"2"}]}`,
+			raceSizes:  []string{"2"},
+			classSizes: []string{"1"},
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			_, events, err := Results(strings.NewReader("["+fmt.Sprintf(event, test.rows)+"]"), "self", "raw", time.Now())
+			_, events, err := Results(strings.NewReader("["+fmt.Sprintf(event, test.drivers, test.blocks)+"]"), "self", "raw", time.Now())
 			if err != nil {
 				t.Fatal(err)
 			}
-			row := events[0].Results[0]
-			if *row.RaceFieldSize != test.raceSize {
-				t.Fatalf("wrong race field size: %+v", row)
+			rows := events[0].Results
+			if len(rows) != len(test.raceSizes) {
+				t.Fatalf("wrong result count: %+v", rows)
 			}
-			if test.classSize < 0 {
-				if row.ClassFieldSize != nil {
-					t.Fatalf("unknown class must stay nil: %+v", row)
+			for i, row := range rows {
+				if got, want := sizeText(row.RaceFieldSize), test.raceSizes[i]; got != want {
+					t.Fatalf("result %d race field size: got %s want %s (%+v)", i, got, want, row)
 				}
-				return
-			}
-			if row.ClassFieldSize == nil || *row.ClassFieldSize != test.classSize {
-				t.Fatalf("wrong class field size: %+v", row)
+				if got, want := sizeText(row.ClassFieldSize), test.classSizes[i]; got != want {
+					t.Fatalf("result %d class field size: got %s want %s (%+v)", i, got, want, row)
+				}
 			}
 		})
 	}
+}
+
+func TestNonRaceSessionsKeepNoSizes(t *testing.T) {
+	event := `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[{"steamId":"self","class":"GT3"},{"steamId":"a","class":"GT3"}],"qualifying":{"sessionNo":"1","races":[{"results":[{"steamId":"self","position":"2"}]}]},"race":{"sessionNo":"1","races":[{"results":[{"steamId":"self","position":"1"},{"steamId":"a"}]}]}}`
+	_, events, err := Results(strings.NewReader("["+event+"]"), "self", "raw", time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	byType := map[string]storage.SessionResult{}
+	for _, row := range events[0].Results {
+		byType[row.SessionType] = row
+	}
+	if byType["qualifying"].RaceFieldSize != nil || byType["qualifying"].ClassFieldSize != nil {
+		t.Fatalf("qualifying must keep no sizes: %+v", byType["qualifying"])
+	}
+	if byType["race"].RaceFieldSize == nil || *byType["race"].RaceFieldSize != 2 || byType["race"].ClassFieldSize == nil || *byType["race"].ClassFieldSize != 2 {
+		t.Fatalf("race sizes wrong: %+v", byType["race"])
+	}
+}
+
+func sizeText(size *int) string {
+	if size == nil {
+		return "—"
+	}
+	return strconv.Itoa(*size)
 }
 
 func TestTrackedResultIdentityAndMissingValues(t *testing.T) {

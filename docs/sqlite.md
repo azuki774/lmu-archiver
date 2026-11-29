@@ -147,7 +147,7 @@ references `event_participations(event_id, player_id)`.
 | `completed_laps` | INTEGER | Nullable, nonnegative lap count |
 | `best_lap_us`, `finish_time_us` | INTEGER | Nullable, nonnegative elapsed microseconds |
 | `finish_status` | TEXT | NOT NULL; API status such as `Finished Normally`, `DNF`, or `DQ` |
-| `race_field_size`, `class_field_size` | INTEGER | Nullable, positive entrant counts at import: the session block's result rows, and the rows sharing the tracked player's car class |
+| `race_field_size`, `class_field_size` | INTEGER | Nullable, positive entrant counts captured at import for race blocks: the block's result rows, and the event's drivers sharing the tracked player's car class |
 
 Empty numeric result strings become `NULL`, not zero. Decimal seconds are
 converted without a binary floating-point intermediate. Nonzero precision below
