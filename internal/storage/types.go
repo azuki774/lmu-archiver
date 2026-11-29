@@ -65,6 +65,8 @@ type SessionResult struct {
 	BestLapUS         *int64 `json:"bestLapUs"`
 	FinishTimeUS      *int64 `json:"finishTimeUs"`
 	FinishStatus      string `json:"finishStatus"`
+	RaceFieldSize     *int   `json:"raceFieldSize"`
+	ClassFieldSize    *int   `json:"classFieldSize"`
 }
 
 // EventData is imported atomically with its tracked participant and sessions.

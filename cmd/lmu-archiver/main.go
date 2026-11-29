@@ -289,9 +289,10 @@ func serve(ctx context.Context, service query.Service, address string, stderr io
 
 func printRaces(w io.Writer, races []storage.Race) error {
 	table := tabwriter.NewWriter(w, 0, 4, 2, ' ', 0)
-	fmt.Fprintln(table, "DATE (UTC)\tEVENT\tTRACK\tRACE POSITIONS\tREFERENCE DR/SR (OBSERVED AT)")
+	fmt.Fprintln(table, "DATE (UTC)\tEVENT\tTRACK\tRACE POSITIONS\tFIELD SIZE\tREFERENCE DR/SR (OBSERVED AT)")
 	for _, race := range races {
 		var positions []string
+		var fieldSize string
 		for _, result := range race.Results {
 			if result.SessionType == "race" {
 				position := "—"
@@ -299,13 +300,19 @@ func printRaces(w io.Writer, races []storage.Race) error {
 					position = strconv.Itoa(*result.Position)
 				}
 				positions = append(positions, position)
+				if fieldSize == "" && result.RaceFieldSize != nil {
+					fieldSize = strconv.Itoa(*result.RaceFieldSize)
+				}
 			}
 		}
 		reference := "—"
 		if r := race.ReferenceRating; r != nil {
 			reference = fmt.Sprintf("%g / %g (%s)", r.DRElo, r.SRRating, r.ObservedAt.Format(time.RFC3339Nano))
 		}
-		fmt.Fprintf(table, "%s\t%q\t%q\t%s\t%s\n", race.Event.At.Format(time.RFC3339), race.Event.Title, race.Event.Track, strings.Join(positions, ","), reference)
+		if fieldSize == "" {
+			fieldSize = "—"
+		}
+		fmt.Fprintf(table, "%s\t%q\t%q\t%s\t%s\t%s\n", race.Event.At.Format(time.RFC3339), race.Event.Title, race.Event.Track, strings.Join(positions, ","), fieldSize, reference)
 	}
 	return table.Flush()
 }

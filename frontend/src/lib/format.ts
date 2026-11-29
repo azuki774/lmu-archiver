@@ -45,3 +45,11 @@ export function formatCount(value: number | null): string {
 export function formatPosition(position: number | null): string {
   return position === null ? "—" : `P${position}`;
 }
+
+// 順位の占有率（レース出走数に対する割合）。「（上位15%）」のような接尾辞。
+// サイズが不明な場合は何も付けず、DNF などの表示は呼び出し側に任せる。
+export function formatPercentile(position: number | null, size: number | null): string {
+  if (position === null || size === null || size === 0) return "";
+  const percent = Math.round((position / size) * 1000) / 10;
+  return `（上位${percent}%）`;
+}

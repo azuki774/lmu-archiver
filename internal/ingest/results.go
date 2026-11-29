@@ -139,6 +139,7 @@ func Results(input io.Reader, steamID, rawPath string, importedAt time.Time) (st
 					r.SessionType = part.kind
 					r.SessionNo = part.value.Number
 					r.RaceNo = block + 1
+					r.RaceFieldSize, r.ClassFieldSize = fieldSizes(part.value.Races[block].Results, row.CarClass)
 					data.Results = append(data.Results, r)
 				}
 			}
@@ -179,6 +180,23 @@ func convertResult(row *result) (storage.SessionResult, error) {
 		return r, fmt.Errorf("finishTime: %w", err)
 	}
 	return r, nil
+}
+
+// fieldSizes counts the session block's entrants for ranking coverage: every
+// row, and the rows sharing the tracked row's car class. A missing class has
+// no comparable denominator, so it reports no class size.
+func fieldSizes(results []result, class string) (*int, *int) {
+	raceSize := len(results)
+	classSize := 0
+	for _, row := range results {
+		if row.CarClass == class {
+			classSize++
+		}
+	}
+	if class == "" {
+		return &raceSize, nil
+	}
+	return &raceSize, &classSize
 }
 
 // secondsUS converts decimal seconds exactly, rejecting nonzero precision below

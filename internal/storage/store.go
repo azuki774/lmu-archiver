@@ -140,8 +140,8 @@ func importEvents(ctx context.Context, tx *sql.Tx, playerID int64, events []Even
 		return err
 	}
 	defer participationStmt.Close()
-	resultStmt, err := tx.PrepareContext(ctx, `INSERT INTO session_results(event_id,player_id,session_type,session_no,race_no,position,class_position,grid_position,class_grid_position,car_type,car_class,car_number,team_name,completed_laps,best_lap_us,finish_time_us,finish_status)
- VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+	resultStmt, err := tx.PrepareContext(ctx, `INSERT INTO session_results(event_id,player_id,session_type,session_no,race_no,position,class_position,grid_position,class_grid_position,car_type,car_class,car_number,team_name,completed_laps,best_lap_us,finish_time_us,finish_status,race_field_size,class_field_size)
+ VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
 	if err != nil {
 		return err
 	}
@@ -164,7 +164,7 @@ func importEvents(ctx context.Context, tx *sql.Tx, playerID int64, events []Even
 			if r.EventID != e.ID {
 				return errors.New("session result event does not match participation")
 			}
-			if _, err = resultStmt.ExecContext(ctx, e.ID, playerID, r.SessionType, r.SessionNo, r.RaceNo, r.Position, r.ClassPosition, r.GridPosition, r.ClassGridPosition, r.CarType, r.CarClass, r.CarNumber, r.TeamName, r.CompletedLaps, r.BestLapUS, r.FinishTimeUS, r.FinishStatus); err != nil {
+			if _, err = resultStmt.ExecContext(ctx, e.ID, playerID, r.SessionType, r.SessionNo, r.RaceNo, r.Position, r.ClassPosition, r.GridPosition, r.ClassGridPosition, r.CarType, r.CarClass, r.CarNumber, r.TeamName, r.CompletedLaps, r.BestLapUS, r.FinishTimeUS, r.FinishStatus, r.RaceFieldSize, r.ClassFieldSize); err != nil {
 				return fmt.Errorf("save session result: %w", err)
 			}
 		}
@@ -404,7 +404,7 @@ func (s *Store) LatestRaces(ctx context.Context, steamID string, options RaceOpt
 }
 
 func loadResults(ctx context.Context, tx *sql.Tx, eventID string, playerID int64) ([]SessionResult, error) {
-	rows, err := tx.QueryContext(ctx, `SELECT session_type,session_no,race_no,position,class_position,grid_position,class_grid_position,car_type,car_class,car_number,team_name,completed_laps,best_lap_us,finish_time_us,finish_status
+	rows, err := tx.QueryContext(ctx, `SELECT session_type,session_no,race_no,position,class_position,grid_position,class_grid_position,car_type,car_class,car_number,team_name,completed_laps,best_lap_us,finish_time_us,finish_status,race_field_size,class_field_size
  FROM session_results WHERE event_id=? AND player_id=? ORDER BY CASE session_type WHEN 'practice' THEN 1 WHEN 'qualifying' THEN 2 WHEN 'warmup' THEN 3 ELSE 4 END,session_no,race_no`, eventID, playerID)
 	if err != nil {
 		return nil, err
@@ -413,7 +413,7 @@ func loadResults(ctx context.Context, tx *sql.Tx, eventID string, playerID int64
 	results := []SessionResult{}
 	for rows.Next() {
 		r := SessionResult{EventID: eventID, PlayerID: playerID}
-		if err := rows.Scan(&r.SessionType, &r.SessionNo, &r.RaceNo, &r.Position, &r.ClassPosition, &r.GridPosition, &r.ClassGridPosition, &r.CarType, &r.CarClass, &r.CarNumber, &r.TeamName, &r.CompletedLaps, &r.BestLapUS, &r.FinishTimeUS, &r.FinishStatus); err != nil {
+		if err := rows.Scan(&r.SessionType, &r.SessionNo, &r.RaceNo, &r.Position, &r.ClassPosition, &r.GridPosition, &r.ClassGridPosition, &r.CarType, &r.CarClass, &r.CarNumber, &r.TeamName, &r.CompletedLaps, &r.BestLapUS, &r.FinishTimeUS, &r.FinishStatus, &r.RaceFieldSize, &r.ClassFieldSize); err != nil {
 			return nil, err
 		}
 		results = append(results, r)

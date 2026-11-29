@@ -1,5 +1,5 @@
 import type { Race, RatingSnapshot, SessionResult, SessionType } from "../api/types";
-import { formatCount, formatDateTime, formatDelta, formatLapTime, formatPosition } from "../lib/format";
+import { formatCount, formatDateTime, formatDelta, formatLapTime, formatPercentile, formatPosition } from "../lib/format";
 
 const SESSION_LABELS: Record<SessionType, string> = {
   practice: "練習",
@@ -132,8 +132,8 @@ export function RaceDetailCard({
           {sessions.map(row => (
             <tr key={`${row.sessionType}-${row.sessionNo}-${row.raceNo}`}>
               <td>{sessionLabel(row)}</td>
-              <td>{formatPosition(row.position)}</td>
-              <td>{formatPosition(row.classPosition)}</td>
+              <td>{formatPosition(row.position)}{formatPercentile(row.position, row.raceFieldSize)}</td>
+              <td>{formatPosition(row.classPosition)}{formatPercentile(row.classPosition, row.classFieldSize)}</td>
               <td>{formatPosition(row.gridPosition)}</td>
               <td>{formatPosition(row.classGridPosition)}</td>
               <td>{formatCount(row.completedLaps)}</td>

@@ -2,12 +2,47 @@ package ingest
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
 )
 
 const ownEvent = `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[{"steamId":"self","name":"Same Name","class":"GT3","driverRank":{"elo":0,"rank":"Silver","tier":1,"progress":20},"driverRankAdjustment":1},{"steamId":"other","name":"Same Name"}],"race":{"sessionNo":"1","races":[{"results":[{"steamId":"other","name":"Same Name","position":"1"},{"steamId":"self","position":"2","classPosition":"1","gridPos":"","bestLapTime":"99.8350","finishTime":"1830.9375","Laps":18,"carNumber":"032","finishStatus":"Finished Normally"}]}]}}`
+
+func TestFieldSizesFromBlockResults(t *testing.T) {
+	event := `{"eventId":"event","date":"2026-01-01T12:00:00Z","drivers":[{"steamId":"self","name":"Same Name"}],"race":{"sessionNo":"1","races":[{"results":[%s]}]}}`
+	tests := []struct {
+		name      string
+		rows      string
+		raceSize  int
+		classSize int // -1 when the size must stay nil
+	}{
+		{name: "counts entrants of every class", rows: `{"steamId":"self","position":"1","carClass":"GT3"},{"steamId":"a","position":"2","carClass":"GT3"},{"steamId":"b","position":"3","carClass":"GT4"},{"steamId":"c","position":"4","carClass":"GT3"}`, raceSize: 4, classSize: 3},
+		{name: "classless rows keep no class size", rows: `{"steamId":"self","position":"1"},{"steamId":"a","position":"2"}`, raceSize: 2, classSize: -1},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			_, events, err := Results(strings.NewReader("["+fmt.Sprintf(event, test.rows)+"]"), "self", "raw", time.Now())
+			if err != nil {
+				t.Fatal(err)
+			}
+			row := events[0].Results[0]
+			if *row.RaceFieldSize != test.raceSize {
+				t.Fatalf("wrong race field size: %+v", row)
+			}
+			if test.classSize < 0 {
+				if row.ClassFieldSize != nil {
+					t.Fatalf("unknown class must stay nil: %+v", row)
+				}
+				return
+			}
+			if row.ClassFieldSize == nil || *row.ClassFieldSize != test.classSize {
+				t.Fatalf("wrong class field size: %+v", row)
+			}
+		})
+	}
+}
 
 func TestTrackedResultIdentityAndMissingValues(t *testing.T) {
 	at := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)

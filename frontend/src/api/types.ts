@@ -53,6 +53,8 @@ export interface SessionResult {
   bestLapUs: number | null;
   finishTimeUs: number | null;
   finishStatus: string;
+  raceFieldSize: number | null;
+  classFieldSize: number | null;
 }
 
 export interface RatingSnapshot {
