@@ -344,9 +344,10 @@ There are no automatic retries or interrupted-download resume behavior.
 
 Replay preserves the original rating timestamp and processes that capture's
 rating at most once per player, even when unchanged values are skipped.
-Results are still reimported. Keep captures immutable and retain their IDs when
-moving or backing them up. Relative manifest paths allow replay into a new
-database after moving the capture directory.
+Results are still reimported, including recomputed field sizes, so archives
+created before a schema addition gain the new columns on replay. Keep captures
+immutable and retain their IDs when moving or backing them up. Relative manifest
+paths allow replay into a new database after moving the capture directory.
 
 New database/JSON files use mode `0600`; new directories use `0700`.
 Existing permissions are not changed. Tickets and access tokens are never
@@ -412,7 +413,9 @@ curl 'http://127.0.0.1:8080/api/v1/ratings?limit=20'
   `overall` and `class` keep the two ranking kinds separate. Rows with a null
   `position` (null `class_position` for class stats) count toward `starts` but
   never join that ranking's averages or best positions; `finish_status` is not
-  consulted. There is no paging and no `limit`/`offset`.
+  consulted. `avgPercentile` averages `position / race_field_size` over the
+  race rows that have both; rows without a stored field size never join it.
+  There is no paging and no `limit`/`offset`.
 - `GET /api/v1/filters`: the distinct `tracks`, `classes`, and `eventTypes`
   the race filters can match, as sorted arrays. Only events with the account's
   own race sessions contribute.

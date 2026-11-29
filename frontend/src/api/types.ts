@@ -53,6 +53,8 @@ export interface SessionResult {
   bestLapUs: number | null;
   finishTimeUs: number | null;
   finishStatus: string;
+  raceFieldSize: number | null;
+  classFieldSize: number | null;
 }
 
 export interface RatingSnapshot {
@@ -93,6 +95,7 @@ export interface TrackStats {
   overall: PositionStats;
   class: PositionStats;
   bestLapUs: number | null;
+  avgPercentile: number | null;
 }
 
 export interface FilterValues {

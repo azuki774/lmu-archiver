@@ -1,5 +1,5 @@
 import type { TrackStats } from "../api/types";
-import { formatAverage, formatLapTime, formatPosition } from "../lib/format";
+import { formatAverage, formatLapTime, formatPercent, formatPosition } from "../lib/format";
 
 // トラック別戦績。API が選択条件に一致する全レースを集計済みの値を返すため、
 // 一覧の現在ページは集計対象に関係しない。総合順位とクラス順位は別列。
@@ -12,6 +12,7 @@ export function TrackStatsTable({ stats }: { stats: TrackStats[] }) {
           <th rowSpan={2}>出走</th>
           <th rowSpan={2}>レース</th>
           <th colSpan={4}>総合順位</th>
+          <th rowSpan={2}>平均上位%</th>
           <th colSpan={4}>クラス順位</th>
           <th rowSpan={2}>ベストラップ</th>
         </tr>
@@ -36,6 +37,7 @@ export function TrackStatsTable({ stats }: { stats: TrackStats[] }) {
             <td>{row.overall.podiums}</td>
             <td>{formatAverage(row.overall.avgPosition)}</td>
             <td>{formatPosition(row.overall.bestPosition)}</td>
+            <td>{row.avgPercentile === null ? "—" : formatPercent(row.avgPercentile)}</td>
             <td>{row.class.wins}</td>
             <td>{row.class.podiums}</td>
             <td>{formatAverage(row.class.avgPosition)}</td>

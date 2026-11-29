@@ -64,7 +64,7 @@ func TestResultsPagesAndLiveFileChanges(t *testing.T) {
 		return events
 	}
 	first, second := fetch("1"), fetch("2")
-	if len(first) != 20 || first[0]["eventId"] != "mock-event-001" || len(second) != 5 || second[0]["eventId"] != "mock-event-021" || second[4]["eventId"] != "mock-event-025" {
+	if len(first) != 20 || first[0]["eventId"] != "mock-event-001" || len(second) != 7 || second[0]["eventId"] != "mock-event-021" || second[4]["eventId"] != "mock-event-025" {
 		t.Fatal("page boundaries lost or repeated events")
 	}
 	if fetch("3") != nil {

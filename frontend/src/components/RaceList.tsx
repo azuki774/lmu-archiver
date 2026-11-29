@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Race, SessionResult } from "../api/types";
-import { formatDateTime } from "../lib/format";
+import { formatDateTime, formatRank } from "../lib/format";
 import { RaceDetailCard } from "./RaceDetail";
 
 // レース一覧。行の選択は親の共有状態に入り、詳細は選択行の直下に展開する。
@@ -15,11 +15,9 @@ function raceRows(race: Race): SessionResult[] {
 function positionsText(race: Race, key: "position" | "classPosition"): string {
   const rows = raceRows(race);
   if (rows.length === 0) return "—";
+  const sizeKey = key === "position" ? "raceFieldSize" : "classFieldSize";
   return rows
-    .map(row => {
-      const position = row[key];
-      return position === null ? "DNF" : `P${position}`;
-    })
+    .map(row => formatRank(row[key], row[sizeKey], "P") ?? "DNF")
     .join(", ");
 }
 

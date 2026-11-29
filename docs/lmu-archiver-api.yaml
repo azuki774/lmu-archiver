@@ -58,6 +58,7 @@ The initial rating observation counts as a point; unchanged checks add no point.
 | Race | `results` | array of session-result objects |
 | Race | `referenceRating` | rating object or null |
 | Race | `followingRating` | rating object or null |
+| SessionResult | `raceFieldSize`, `classFieldSize` | integer or null; race-session entrant counts captured at import |
 | Rating | `observedAt` | string (UTC RFC3339) |
 | Rating | `drElo`, `srRating` | number |
 | TrackStats | `track` | string |
@@ -66,6 +67,7 @@ The initial rating observation counts as a point; unchanged checks add no point.
 | PositionStats | `wins`, `podiums` | integer |
 | PositionStats | `avgPosition`, `bestPosition` | number or null, integer or null |
 | TrackStats | `bestLapUs` | integer microseconds or null |
+| TrackStats | `avgPercentile` | number or null; average top-percent (`position` / `race_field_size`) of the track's positioned race rows |
 | Filters | `tracks`, `classes`, `eventTypes` | arrays of strings |
 
 `referenceRating` is the latest observation at/before the event and

@@ -139,6 +139,16 @@ func Results(input io.Reader, steamID, rawPath string, importedAt time.Time) (st
 					r.SessionType = part.kind
 					r.SessionNo = part.value.Number
 					r.RaceNo = block + 1
+					if part.kind == "race" {
+						// Only race blocks return every entrant's row; other
+						// sessions can list the tracked row alone, so their
+						// row count is not a trustworthy denominator.
+						class := own.Class
+						if class == "" {
+							class = row.CarClass
+						}
+						r.RaceFieldSize, r.ClassFieldSize = fieldSizes(part.value.Races[block].Results, e.Drivers, class)
+					}
 					data.Results = append(data.Results, r)
 				}
 			}
@@ -179,6 +189,28 @@ func convertResult(row *result) (storage.SessionResult, error) {
 		return r, fmt.Errorf("finishTime: %w", err)
 	}
 	return r, nil
+}
+
+// fieldSizes counts a race block's entrants for ranking coverage: the block's
+// result rows, and the event's drivers sharing the tracked player's class. The
+// class denominator never counts other result rows, because some responses list
+// only the tracked row. A class no driver shares has no comparable denominator,
+// so it reports no class size.
+func fieldSizes(results []result, drivers []driver, class string) (*int, *int) {
+	raceSize := len(results)
+	if class == "" {
+		return &raceSize, nil
+	}
+	classSize := 0
+	for _, d := range drivers {
+		if d.Class == class {
+			classSize++
+		}
+	}
+	if classSize == 0 {
+		return &raceSize, nil
+	}
+	return &raceSize, &classSize
 }
 
 // secondsUS converts decimal seconds exactly, rejecting nonzero precision below

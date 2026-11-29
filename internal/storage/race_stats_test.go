@@ -92,6 +92,61 @@ func TestTrackStatsAggregatesAllMatchingRaces(t *testing.T) {
 	}
 }
 
+func TestTrackStatsAvgPercentile(t *testing.T) {
+	ctx := context.Background()
+	s := testStore(t)
+	base := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
+	self := Player{SteamID: "self", Name: "Driver"}
+	sized := func(position, classPosition *int, size int) SessionResult {
+		row := raceRow(position, classPosition, nil)
+		row.RaceFieldSize = new(size)
+		return row
+	}
+	events := []EventData{
+		// Monza: one 2/2 (100%) row and one 1/4 (25%) row average to 62.5.
+		statsEvent("m1", base, "Monza", "daily", "GT3", sized(new(2), new(1), 2), sized(new(1), new(1), 4)),
+		// Rows without a stored field size never join the average but keep starts.
+		statsEvent("m2", base.AddDate(0, 0, 1), "Monza", "daily", "GT3", raceRow(new(1), nil, nil)),
+		// A DNF never joins either, even when its block had a known size.
+		statsEvent("m3", base.AddDate(0, 0, 2), "Monza", "daily", "GT3", sized(nil, nil, 3)),
+		statsEvent("s1", base.AddDate(0, 0, 3), "Spa", "specialevent", "LMP2", sized(new(3), nil, 8)),
+		// A track with no aggregatable row reports null, not zero.
+		statsEvent("z1", base.AddDate(0, 0, 4), "Suzuka", "daily", "GT3", raceRow(nil, nil, nil)),
+	}
+	if err := s.ImportEvents(ctx, self, events); err != nil {
+		t.Fatal(err)
+	}
+	stats, err := s.TrackStats(ctx, "self", RaceOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(stats) != 3 {
+		t.Fatalf("unexpected track rows: %+v", stats)
+	}
+	monza, spa, suzuka := stats[0], stats[1], stats[2]
+	if monza.Track != "Monza" || monza.Races != 3 || monza.Starts != 4 {
+		t.Fatalf("Monza aggregates changed: %+v", monza)
+	}
+	// Legacy (sizeless) and DNF rows still count toward the conventional
+	// aggregates: the sizeless win joins wins/podiums/average (2+1+1 over
+	// three positioned rows), while avgPercentile uses the sized rows only.
+	if monza.Overall.Wins != 2 || monza.Overall.Podiums != 3 {
+		t.Fatalf("Monza wins/podiums changed: %+v", monza.Overall)
+	}
+	if monza.Overall.AvgPosition == nil || *monza.Overall.AvgPosition != 4.0/3.0 || *monza.Overall.BestPosition != 1 {
+		t.Fatalf("Monza overall stats changed: %+v", monza.Overall)
+	}
+	if monza.AvgPercentile == nil || *monza.AvgPercentile != 62.5 {
+		t.Fatalf("Monza average percentile: %+v", monza.AvgPercentile)
+	}
+	if spa.Track != "Spa" || spa.AvgPercentile == nil || *spa.AvgPercentile != 37.5 {
+		t.Fatalf("Spa average percentile: %+v", spa.AvgPercentile)
+	}
+	if suzuka.Track != "Suzuka" || suzuka.AvgPercentile != nil {
+		t.Fatalf("sizeless track must report null: %+v", suzuka)
+	}
+}
+
 func TestTrackStatsFiltersAndBoundaries(t *testing.T) {
 	ctx := context.Background()
 	s := testStore(t)

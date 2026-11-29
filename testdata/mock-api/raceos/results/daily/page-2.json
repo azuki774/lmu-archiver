@@ -1,432 +1,932 @@
 [
-  {
-    "eventId": "mock-event-021",
-    "date": "2026-01-05T12:00:00Z",
-    "title": "Mock Race 021",
-    "track": "Mock Circuit",
-    "eventType": "daily",
-    "seriesId": "mock-series",
-    "tier": "Silver",
-    "splitNo": "1",
-    "official": true,
-    "teamEvent": false,
-    "drivers": [
-      {
-        "steamId": "mock-steam-id",
-        "name": "Mock Driver",
-        "class": "GT3",
-        "driverRank": {
-          "rank": "Silver",
-          "tier": 1,
-          "progress": 25.5
-        },
-        "safetyRank": {
-          "rank": "Gold",
-          "tier": 2,
-          "progress": 80.125
-        },
-        "driverRankAdjustment": 1,
-        "safetyRankAdjustment": 0,
-        "jokerPlayed": false
-      },
-      {
-        "steamId": "mock-opponent-001",
-        "name": "Mock Opponent",
-        "class": "GT3"
-      }
-    ],
-    "race": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 18,
-              "bestLapTime": "99.835",
-              "finishTime": "1830.9375",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            },
-            {
-              "steamId": "mock-opponent-001",
-              "name": "Mock Opponent",
-              "position": "1",
-              "classPosition": "2",
-              "Laps": 18,
-              "bestLapTime": "99.8000",
-              "finishStatus": "Finished Normally"
-            }
-          ]
-        }
-      ]
+ {
+  "eventId": "mock-event-021",
+  "date": "2026-01-05T12:00:00Z",
+  "title": "Mock Race 021",
+  "track": "Mock Circuit",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3",
+    "driverRank": {
+     "rank": "Silver",
+     "tier": 1,
+     "progress": 25.5
     },
-    "qualifying": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 5,
-              "bestLapTime": "98.123456",
-              "finishTime": "",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "eventId": "mock-event-022",
-    "date": "2026-01-04T12:00:00Z",
-    "title": "Mock Race 022",
-    "track": "Mock Circuit",
-    "eventType": "daily",
-    "seriesId": "mock-series",
-    "tier": "Silver",
-    "splitNo": "1",
-    "official": true,
-    "teamEvent": false,
-    "drivers": [
-      {
-        "steamId": "mock-steam-id",
-        "name": "Mock Driver",
-        "class": "GT3",
-        "driverRank": {
-          "rank": "Silver",
-          "tier": 1,
-          "progress": 25.5
-        },
-        "safetyRank": {
-          "rank": "Gold",
-          "tier": 2,
-          "progress": 80.125
-        },
-        "driverRankAdjustment": 1,
-        "safetyRankAdjustment": 0,
-        "jokerPlayed": false
-      },
-      {
-        "steamId": "mock-opponent-001",
-        "name": "Mock Opponent",
-        "class": "GT3"
-      }
-    ],
-    "race": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 18,
-              "bestLapTime": "99.835",
-              "finishTime": "1830.9375",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            },
-            {
-              "steamId": "mock-opponent-001",
-              "name": "Mock Opponent",
-              "position": "1",
-              "classPosition": "2",
-              "Laps": 18,
-              "bestLapTime": "99.8000",
-              "finishStatus": "Finished Normally"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "eventId": "mock-event-023",
-    "date": "2026-01-03T12:00:00Z",
-    "title": "Mock Race 023",
-    "track": "Mock Circuit",
-    "eventType": "daily",
-    "seriesId": "mock-series",
-    "tier": "Silver",
-    "splitNo": "1",
-    "official": true,
-    "teamEvent": false,
-    "drivers": [
-      {
-        "steamId": "mock-steam-id",
-        "name": "Mock Driver",
-        "class": "GT3",
-        "driverRank": {
-          "rank": "Silver",
-          "tier": 1,
-          "progress": 25.5
-        },
-        "safetyRank": {
-          "rank": "Gold",
-          "tier": 2,
-          "progress": 80.125
-        },
-        "driverRankAdjustment": 1,
-        "safetyRankAdjustment": 0,
-        "jokerPlayed": false
-      },
-      {
-        "steamId": "mock-opponent-001",
-        "name": "Mock Opponent",
-        "class": "GT3"
-      }
-    ],
-    "race": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 18,
-              "bestLapTime": "99.835",
-              "finishTime": "1830.9375",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            },
-            {
-              "steamId": "mock-opponent-001",
-              "name": "Mock Opponent",
-              "position": "1",
-              "classPosition": "2",
-              "Laps": 18,
-              "bestLapTime": "99.8000",
-              "finishStatus": "Finished Normally"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "eventId": "mock-event-024",
-    "date": "2026-01-02T12:00:00Z",
-    "title": "Mock Race 024",
-    "track": "Mock Circuit",
-    "eventType": "daily",
-    "seriesId": "mock-series",
-    "tier": "Silver",
-    "splitNo": "1",
-    "official": true,
-    "teamEvent": false,
-    "drivers": [
-      {
-        "steamId": "mock-steam-id",
-        "name": "Mock Driver",
-        "class": "GT3",
-        "driverRank": {
-          "rank": "Silver",
-          "tier": 1,
-          "progress": 25.5
-        },
-        "safetyRank": {
-          "rank": "Gold",
-          "tier": 2,
-          "progress": 80.125
-        },
-        "driverRankAdjustment": 1,
-        "safetyRankAdjustment": 0,
-        "jokerPlayed": false
-      },
-      {
-        "steamId": "mock-opponent-001",
-        "name": "Mock Opponent",
-        "class": "GT3"
-      }
-    ],
-    "race": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 18,
-              "bestLapTime": "99.835",
-              "finishTime": "1830.9375",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            },
-            {
-              "steamId": "mock-opponent-001",
-              "name": "Mock Opponent",
-              "position": "1",
-              "classPosition": "2",
-              "Laps": 18,
-              "bestLapTime": "99.8000",
-              "finishStatus": "Finished Normally"
-            }
-          ]
-        }
-      ]
+    "safetyRank": {
+     "rank": "Gold",
+     "tier": 2,
+     "progress": 80.125
     },
-    "qualifying": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 5,
-              "bestLapTime": "98.123456",
-              "finishTime": "",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            }
-          ]
-        }
-      ]
-    },
-    "practice": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "",
-              "classPosition": "",
-              "gridPos": "4",
-              "classGridPos": "2",
-              "Laps": 2,
-              "bestLapTime": "99.835",
-              "finishTime": "",
-              "finishStatus": "Finished Normally",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "eventId": "mock-event-025",
-    "date": "2026-01-01T12:00:00Z",
-    "title": "Mock Race 025",
-    "track": "Mock Circuit",
-    "eventType": "daily",
-    "seriesId": "mock-series",
-    "tier": "Silver",
-    "splitNo": "1",
-    "official": true,
-    "teamEvent": false,
-    "drivers": [
+    "driverRankAdjustment": 1,
+    "safetyRankAdjustment": 0,
+    "jokerPlayed": false
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
       {
-        "steamId": "mock-steam-id",
-        "name": "Mock Driver",
-        "class": "GT3",
-        "driverRank": {
-          "rank": "Silver",
-          "tier": 1,
-          "progress": 25.5
-        },
-        "safetyRank": {
-          "rank": "Gold",
-          "tier": 2,
-          "progress": 80.125
-        },
-        "driverRankAdjustment": 1,
-        "safetyRankAdjustment": 0,
-        "jokerPlayed": false
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 18,
+       "bestLapTime": "99.835",
+       "finishTime": "1830.9375",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
       },
       {
-        "steamId": "mock-opponent-001",
-        "name": "Mock Opponent",
-        "class": "GT3"
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent",
+       "position": "1",
+       "classPosition": "2",
+       "Laps": 18,
+       "bestLapTime": "99.8000",
+       "finishStatus": "Finished Normally"
       }
-    ],
-    "race": {
-      "sessionNo": "1",
-      "races": [
-        {
-          "results": [
-            {
-              "steamId": "mock-steam-id",
-              "name": "Mock Driver",
-              "position": "2",
-              "classPosition": "1",
-              "gridPos": "",
-              "classGridPos": "2",
-              "Laps": 3,
-              "bestLapTime": "",
-              "finishTime": "",
-              "finishStatus": "DNF",
-              "carNumber": "032",
-              "carType": "Mock GT3",
-              "carClass": "GT3",
-              "teamName": "Mock Racing"
-            },
-            {
-              "steamId": "mock-opponent-001",
-              "name": "Mock Opponent",
-              "position": "1",
-              "classPosition": "2",
-              "Laps": 18,
-              "bestLapTime": "99.8000",
-              "finishStatus": "Finished Normally"
-            }
-          ]
-        }
-      ]
+     ]
     }
+   ]
+  },
+  "qualifying": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 5,
+       "bestLapTime": "98.123456",
+       "finishTime": "",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      }
+     ]
+    }
+   ]
   }
+ },
+ {
+  "eventId": "mock-event-022",
+  "date": "2026-01-04T12:00:00Z",
+  "title": "Mock Race 022",
+  "track": "Mock Circuit",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3",
+    "driverRank": {
+     "rank": "Silver",
+     "tier": 1,
+     "progress": 25.5
+    },
+    "safetyRank": {
+     "rank": "Gold",
+     "tier": 2,
+     "progress": 80.125
+    },
+    "driverRankAdjustment": 1,
+    "safetyRankAdjustment": 0,
+    "jokerPlayed": false
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 18,
+       "bestLapTime": "99.835",
+       "finishTime": "1830.9375",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      },
+      {
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent",
+       "position": "1",
+       "classPosition": "2",
+       "Laps": 18,
+       "bestLapTime": "99.8000",
+       "finishStatus": "Finished Normally"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "eventId": "mock-event-023",
+  "date": "2026-01-03T12:00:00Z",
+  "title": "Mock Race 023",
+  "track": "Mock Circuit",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3",
+    "driverRank": {
+     "rank": "Silver",
+     "tier": 1,
+     "progress": 25.5
+    },
+    "safetyRank": {
+     "rank": "Gold",
+     "tier": 2,
+     "progress": 80.125
+    },
+    "driverRankAdjustment": 1,
+    "safetyRankAdjustment": 0,
+    "jokerPlayed": false
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 18,
+       "bestLapTime": "99.835",
+       "finishTime": "1830.9375",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      },
+      {
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent",
+       "position": "1",
+       "classPosition": "2",
+       "Laps": 18,
+       "bestLapTime": "99.8000",
+       "finishStatus": "Finished Normally"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "eventId": "mock-event-024",
+  "date": "2026-01-02T12:00:00Z",
+  "title": "Mock Race 024",
+  "track": "Mock Circuit",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3",
+    "driverRank": {
+     "rank": "Silver",
+     "tier": 1,
+     "progress": 25.5
+    },
+    "safetyRank": {
+     "rank": "Gold",
+     "tier": 2,
+     "progress": 80.125
+    },
+    "driverRankAdjustment": 1,
+    "safetyRankAdjustment": 0,
+    "jokerPlayed": false
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 18,
+       "bestLapTime": "99.835",
+       "finishTime": "1830.9375",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      },
+      {
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent",
+       "position": "1",
+       "classPosition": "2",
+       "Laps": 18,
+       "bestLapTime": "99.8000",
+       "finishStatus": "Finished Normally"
+      }
+     ]
+    }
+   ]
+  },
+  "qualifying": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 5,
+       "bestLapTime": "98.123456",
+       "finishTime": "",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      }
+     ]
+    }
+   ]
+  },
+  "practice": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "",
+       "classPosition": "",
+       "gridPos": "4",
+       "classGridPos": "2",
+       "Laps": 2,
+       "bestLapTime": "99.835",
+       "finishTime": "",
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "eventId": "mock-event-025",
+  "date": "2026-01-01T12:00:00Z",
+  "title": "Mock Race 025",
+  "track": "Mock Circuit",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3",
+    "driverRank": {
+     "rank": "Silver",
+     "tier": 1,
+     "progress": 25.5
+    },
+    "safetyRank": {
+     "rank": "Gold",
+     "tier": 2,
+     "progress": 80.125
+    },
+    "driverRankAdjustment": 1,
+    "safetyRankAdjustment": 0,
+    "jokerPlayed": false
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "2",
+       "classPosition": "1",
+       "gridPos": "",
+       "classGridPos": "2",
+       "Laps": 3,
+       "bestLapTime": "",
+       "finishTime": "",
+       "finishStatus": "DNF",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      },
+      {
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent",
+       "position": "1",
+       "classPosition": "2",
+       "Laps": 18,
+       "bestLapTime": "99.8000",
+       "finishStatus": "Finished Normally"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "eventId": "mock-event-101",
+  "date": "2025-12-31T12:00:00Z",
+  "title": "Mock Endurance 20",
+  "track": "Mock Ring",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-001",
+    "name": "Mock Opponent 001",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-002",
+    "name": "Mock Opponent 002",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-003",
+    "name": "Mock Opponent 003",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-004",
+    "name": "Mock Opponent 004",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-005",
+    "name": "Mock Opponent 005",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-006",
+    "name": "Mock Opponent 006",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-007",
+    "name": "Mock Opponent 007",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-008",
+    "name": "Mock Opponent 008",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-009",
+    "name": "Mock Opponent 009",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-010",
+    "name": "Mock Opponent 010",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-011",
+    "name": "Mock Opponent 011",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-012",
+    "name": "Mock Opponent 012",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-013",
+    "name": "Mock Opponent 013",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-014",
+    "name": "Mock Opponent 014",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-015",
+    "name": "Mock Opponent 015",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-016",
+    "name": "Mock Opponent 016",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-017",
+    "name": "Mock Opponent 017",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-018",
+    "name": "Mock Opponent 018",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-019",
+    "name": "Mock Opponent 019",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "1",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing",
+       "classPosition": "1"
+      },
+      {
+       "steamId": "mock-opponent-001",
+       "name": "Mock Opponent 001",
+       "position": "2",
+       "classPosition": "2",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-002",
+       "name": "Mock Opponent 002",
+       "position": "3",
+       "classPosition": "3",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-003",
+       "name": "Mock Opponent 003",
+       "position": "4",
+       "classPosition": "4",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-004",
+       "name": "Mock Opponent 004",
+       "position": "5",
+       "classPosition": "5",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-005",
+       "name": "Mock Opponent 005",
+       "position": "6",
+       "classPosition": "6",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-006",
+       "name": "Mock Opponent 006",
+       "position": "7",
+       "classPosition": "7",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-007",
+       "name": "Mock Opponent 007",
+       "position": "8",
+       "classPosition": "8",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-008",
+       "name": "Mock Opponent 008",
+       "position": "9",
+       "classPosition": "9",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-009",
+       "name": "Mock Opponent 009",
+       "position": "10",
+       "classPosition": "10",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-010",
+       "name": "Mock Opponent 010",
+       "position": "11",
+       "classPosition": "11",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-011",
+       "name": "Mock Opponent 011",
+       "position": "12",
+       "classPosition": "12",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-012",
+       "name": "Mock Opponent 012",
+       "position": "13",
+       "classPosition": "13",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-013",
+       "name": "Mock Opponent 013",
+       "position": "14",
+       "classPosition": "14",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-014",
+       "name": "Mock Opponent 014",
+       "position": "15",
+       "classPosition": "15",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-015",
+       "name": "Mock Opponent 015",
+       "position": "16",
+       "classPosition": "16",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-016",
+       "name": "Mock Opponent 016",
+       "position": "17",
+       "classPosition": "17",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-017",
+       "name": "Mock Opponent 017",
+       "position": "18",
+       "classPosition": "18",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-018",
+       "name": "Mock Opponent 018",
+       "position": "19",
+       "classPosition": "19",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-019",
+       "name": "Mock Opponent 019",
+       "position": "20",
+       "classPosition": "20",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "eventId": "mock-event-102",
+  "date": "2025-12-30T12:00:00Z",
+  "title": "Mock Multi-Class",
+  "track": "Mock Speedway",
+  "eventType": "daily",
+  "seriesId": "mock-series",
+  "tier": "Silver",
+  "splitNo": "1",
+  "official": true,
+  "teamEvent": false,
+  "drivers": [
+   {
+    "steamId": "mock-steam-id",
+    "name": "Mock Driver",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-100",
+    "name": "Mock Opponent 100",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-101",
+    "name": "Mock Opponent 101",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-102",
+    "name": "Mock Opponent 102",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-103",
+    "name": "Mock Opponent 103",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-105",
+    "name": "Mock Opponent 105",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-106",
+    "name": "Mock Opponent 106",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-107",
+    "name": "Mock Opponent 107",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-108",
+    "name": "Mock Opponent 108",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-109",
+    "name": "Mock Opponent 109",
+    "class": "GT3"
+   },
+   {
+    "steamId": "mock-opponent-110",
+    "name": "Mock Opponent 110",
+    "class": "GT4"
+   },
+   {
+    "steamId": "mock-opponent-111",
+    "name": "Mock Opponent 111",
+    "class": "GT3"
+   }
+  ],
+  "race": {
+   "sessionNo": "1",
+   "races": [
+    {
+     "results": [
+      {
+       "steamId": "mock-opponent-100",
+       "name": "Mock Opponent 100",
+       "position": "1",
+       "classPosition": "1",
+       "Laps": 18,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-101",
+       "name": "Mock Opponent 101",
+       "position": "2",
+       "classPosition": "1",
+       "Laps": 19,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-102",
+       "name": "Mock Opponent 102",
+       "position": "3",
+       "classPosition": "2",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-103",
+       "name": "Mock Opponent 103",
+       "position": "4",
+       "classPosition": "3",
+       "Laps": 18,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-steam-id",
+       "name": "Mock Driver",
+       "position": "5",
+       "classPosition": "2",
+       "Laps": 18,
+       "finishStatus": "Finished Normally",
+       "carNumber": "032",
+       "carType": "Mock GT3",
+       "carClass": "GT3",
+       "teamName": "Mock Racing"
+      },
+      {
+       "steamId": "mock-opponent-105",
+       "name": "Mock Opponent 105",
+       "position": "6",
+       "classPosition": "4",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-106",
+       "name": "Mock Opponent 106",
+       "position": "7",
+       "classPosition": "5",
+       "Laps": 18,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-107",
+       "name": "Mock Opponent 107",
+       "position": "8",
+       "classPosition": "3",
+       "Laps": 19,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-108",
+       "name": "Mock Opponent 108",
+       "position": "9",
+       "classPosition": "6",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-109",
+       "name": "Mock Opponent 109",
+       "position": "10",
+       "classPosition": "4",
+       "Laps": 18,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      },
+      {
+       "steamId": "mock-opponent-110",
+       "name": "Mock Opponent 110",
+       "position": "11",
+       "classPosition": "7",
+       "Laps": 19,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT4"
+      },
+      {
+       "steamId": "mock-opponent-111",
+       "name": "Mock Opponent 111",
+       "position": "12",
+       "classPosition": "5",
+       "Laps": 20,
+       "finishStatus": "Finished Normally",
+       "carClass": "GT3"
+      }
+     ]
+    }
+   ]
+  }
+ }
 ]
