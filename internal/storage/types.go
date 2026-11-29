@@ -134,14 +134,17 @@ type PositionStats struct {
 // every event matching the filters. Races counts distinct events and Starts
 // race session blocks; Limit and Offset in RaceOptions never apply here.
 // Overall uses position, Class uses class_position. BestLapUs is the fastest
-// race lap or null when no lap was recorded.
+// race lap or null when no lap was recorded. AvgPercentile averages
+// position/race_field_size over positioned race rows that have a stored field
+// size; rows lacking either, and a track without such rows, report null.
 type TrackStats struct {
-	Track     string        `json:"track"`
-	Races     int           `json:"races"`
-	Starts    int           `json:"starts"`
-	Overall   PositionStats `json:"overall"`
-	Class     PositionStats `json:"class"`
-	BestLapUs *int64        `json:"bestLapUs"`
+	Track         string        `json:"track"`
+	Races         int           `json:"races"`
+	Starts        int           `json:"starts"`
+	Overall       PositionStats `json:"overall"`
+	Class         PositionStats `json:"class"`
+	BestLapUs     *int64        `json:"bestLapUs"`
+	AvgPercentile *float64      `json:"avgPercentile"`
 }
 
 // RaceFilterValues lists the distinct filter values the account's race

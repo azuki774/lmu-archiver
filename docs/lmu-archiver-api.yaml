@@ -67,6 +67,7 @@ The initial rating observation counts as a point; unchanged checks add no point.
 | PositionStats | `wins`, `podiums` | integer |
 | PositionStats | `avgPosition`, `bestPosition` | number or null, integer or null |
 | TrackStats | `bestLapUs` | integer microseconds or null |
+| TrackStats | `avgPercentile` | number or null; average top-percent (`position` / `race_field_size`) of the track's positioned race rows |
 | Filters | `tracks`, `classes`, `eventTypes` | arrays of strings |
 
 `referenceRating` is the latest observation at/before the event and

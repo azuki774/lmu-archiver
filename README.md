@@ -413,7 +413,9 @@ curl 'http://127.0.0.1:8080/api/v1/ratings?limit=20'
   `overall` and `class` keep the two ranking kinds separate. Rows with a null
   `position` (null `class_position` for class stats) count toward `starts` but
   never join that ranking's averages or best positions; `finish_status` is not
-  consulted. There is no paging and no `limit`/`offset`.
+  consulted. `avgPercentile` averages `position / race_field_size` over the
+  race rows that have both; rows without a stored field size never join it.
+  There is no paging and no `limit`/`offset`.
 - `GET /api/v1/filters`: the distinct `tracks`, `classes`, and `eventTypes`
   the race filters can match, as sorted arrays. Only events with the account's
   own race sessions contribute.

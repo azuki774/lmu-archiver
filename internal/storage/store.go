@@ -434,6 +434,9 @@ func (s *Store) TrackStats(ctx context.Context, steamID string, options RaceOpti
 	var query strings.Builder
 	// Unpositioned (DNF) rows never join averages or best positions; wins and
 	// podiums stay zero so a winless track is not reported as missing data.
+	// AvgPercentile also skips rows without a stored race field size: AVG
+	// ignores the NULLs that a NULL position or NULL size produces, and
+	// SQLite's x/0 is NULL for any legacy sizeless row edge case.
 	query.Grow(1024)
 	query.WriteString(`SELECT e.track,
  COUNT(DISTINCT e.event_id) AS races,
@@ -446,7 +449,8 @@ func (s *Store) TrackStats(ctx context.Context, steamID string, options RaceOpti
  SUM(CASE WHEN r.class_position=1 THEN 1 ELSE 0 END),
  SUM(CASE WHEN r.class_position BETWEEN 1 AND 3 THEN 1 ELSE 0 END),
  AVG(r.class_position),
- MIN(r.class_position)
+ MIN(r.class_position),
+ AVG(r.position * 100.0 / r.race_field_size)
  FROM events e
  JOIN event_participations p ON p.event_id=e.event_id
  JOIN session_results r ON r.event_id=e.event_id AND r.player_id=p.player_id AND r.session_type='race'
@@ -465,7 +469,8 @@ func (s *Store) TrackStats(ctx context.Context, steamID string, options RaceOpti
 		var row TrackStats
 		if err := rows.Scan(&row.Track, &row.Races, &row.Starts,
 			&row.Overall.Wins, &row.Overall.Podiums, &row.Overall.AvgPosition, &row.Overall.BestPosition, &row.BestLapUs,
-			&row.Class.Wins, &row.Class.Podiums, &row.Class.AvgPosition, &row.Class.BestPosition); err != nil {
+			&row.Class.Wins, &row.Class.Podiums, &row.Class.AvgPosition, &row.Class.BestPosition,
+			&row.AvgPercentile); err != nil {
 			return nil, err
 		}
 		stats = append(stats, row)

@@ -95,6 +95,7 @@ export interface TrackStats {
   overall: PositionStats;
   class: PositionStats;
   bestLapUs: number | null;
+  avgPercentile: number | null;
 }
 
 export interface FilterValues {
