@@ -7,6 +7,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"net"
 	"net/http"
 	"os"
@@ -37,6 +38,7 @@ func usage(w io.Writer) {
 
 Commands:
   sync        Download results and current DR/SR, save JSON, and update SQLite
+  replay      Re-import every saved capture in --raw-dir (offline bulk backfill)
   serve       Serve the local archive as a read-only HTTP API
   races       Show latest archived race events
   ratings     Show archived rating observations
@@ -44,6 +46,7 @@ Commands:
   db migrate  Create or upgrade the archive schema
 
 Use sync --skip-download --input PATH to replay a capture or results JSON offline.
+Use replay to re-import every complete capture under --raw-dir in one offline run.
 Run a command with --help for its options.
 URL precedence: flags > environment (RACEOS_URL, LMU_INT_API) > JSON config > defaults.
 The archive belongs to the first Steam account imported into its SQLite file; use a separate file for another account.`)
@@ -87,7 +90,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		tail = tail[1:]
 	}
 	switch command {
-	case "sync", "serve", "races", "ratings", "auth check", "db migrate":
+	case "sync", "serve", "races", "ratings", "auth check", "db migrate", "replay":
 	default:
 		usage(stderr)
 		return fail(errors.New("unknown command"), 2)
@@ -124,6 +127,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		flags.StringVar(&cfg.RawDir, "raw-dir", cfg.RawDir, "Directory for new private JSON captures")
 		flags.StringVar(&eventTypes, "event-types", eventTypes, "Comma-separated event types: daily,specialevent; championship is unverified")
 		flags.BoolVar(&jsonOutput, "json", false, "Print a JSON sync summary")
+	case "replay":
+		flags.StringVar(&cfg.RawDir, "raw-dir", cfg.RawDir, "Directory containing saved JSON captures to re-import")
+		flags.BoolVar(&jsonOutput, "json", false, "Print a JSON replay summary")
 	case "serve":
 		flags.StringVar(&cfg.Listen, "listen", cfg.Listen, "HTTP listen address; no authentication or TLS is provided")
 	case "races":
@@ -201,6 +207,32 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 			if _, err := fmt.Fprintf(stdout, "Synced %d events for %s. New rating observation: %t. Capture: %s\n", result.Events, strconv.Quote(result.SteamID), result.RatingRecorded, strconv.Quote(result.CapturePath)); err != nil {
 				return fail(err, 1)
 			}
+		}
+		return 0
+	case "replay":
+		if strings.TrimSpace(cfg.RawDir) == "" {
+			return fail(errors.New("--raw-dir must not be empty"), 2)
+		}
+		if _, err := os.Stat(cfg.RawDir); errors.Is(err, fs.ErrNotExist) {
+			fmt.Fprintf(stderr, "Raw directory does not exist: %s\n", cfg.RawDir)
+		}
+		fmt.Fprintln(stderr, "Replaying saved captures...")
+		result, err := archive.Replay(ctx, archive.ReplayOptions{DBPath: cfg.DB, RawDir: cfg.RawDir})
+		if err != nil {
+			return fail(err, 1)
+		}
+		for _, failure := range result.Failures {
+			fmt.Fprintf(stderr, "Failed capture %s: %s\n", failure.Capture, failure.Error)
+		}
+		if jsonOutput {
+			if err := json.NewEncoder(stdout).Encode(result); err != nil {
+				return fail(err, 1)
+			}
+		} else if _, err := fmt.Fprintf(stdout, "Replayed %d captures: %d imported, %d skipped, %d failed.\n", result.Total, result.Imported, result.Skipped, result.Failed); err != nil {
+			return fail(err, 1)
+		}
+		if result.Failed > 0 {
+			return 1
 		}
 		return 0
 	}

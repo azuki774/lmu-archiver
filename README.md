@@ -190,6 +190,9 @@ The repository-root `data/` directory is ignored by Git.
 # Replay a complete capture. No LMU, authentication, or network connection needed.
 ./bin/lmu-archiver sync --skip-download --input /path/to/capture-directory
 
+# Re-import every complete capture under the raw directory (offline bulk backfill).
+./bin/lmu-archiver replay --raw-dir /path/to/raw
+
 # Import a pre-existing results-only JSON array or null page.
 # Without a capture manifest, identity must be supplied and no rating is invented.
 ./bin/lmu-archiver sync --skip-download --input /path/to/results.json \
@@ -213,6 +216,16 @@ The repository-root `data/` directory is ignored by Git.
 downloaded/imported in this capture, not all events in the archive. Progress/errors use
 stderr, separate from stdout. Exit codes: 0 success, 1 operational failure,
 2 invalid command arguments or configuration.
+
+`replay` re-imports every complete capture under `--raw-dir`, in name order
+(capture names start with a timestamp and sort chronologically). It is offline
+only: it takes no LMU/RaceOS URLs and builds no HTTP client. Directories without
+a manifest (partial captures left by failed downloads) are skipped, not errors;
+each broken capture is reported on stderr and does not stop the run. The summary
+reports `total`, `imported`, `skipped`, and `failed` captures; any failed capture
+makes the exit code 1. `replay --json` prints those counts plus a `failures`
+array of `{capture, error}` objects. A missing or empty raw directory is a
+successful no-op, so repeated backfills stay safe.
 
 Rating ranges include `from` and exclude `to`. Dates use UTC; RFC3339 timestamps
 are also accepted. The default range is the last 30 days. Each SQLite file belongs
@@ -340,6 +353,8 @@ Each online sync creates a private directory containing:
 The manifest is written after acquisition finishes. Failed downloads retain
 partial files for inspection, report their location, and do not import data.
 A DB failure retains the complete capture; retry it with `--skip-download`.
+`replay` retries every complete capture under `--raw-dir` in one offline run
+(for example to backfill a new database).
 There are no automatic retries or interrupted-download resume behavior.
 
 Replay preserves the original rating timestamp and processes that capture's

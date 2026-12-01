@@ -30,6 +30,10 @@ lmu-archiver sync --skip-download --input /path/to/capture
 
 LMUの起動やRaceOSへの接続は不要。ファイルに含まれる結果とDR/SR観測を取り込む。
 
+`lmu-archiver replay` は `--raw-dir` 配下の全captureを名前順(時系列順)に
+一括再取り込みするオフライン専用コマンドである。manifestのないディレクトリ
+(取得失敗の残骸)はスキップして報告し、エラーにはしない。
+
 ## 参照とHTTP API
 
 取り込み後は `races` でレース結果、`ratings` でDR/SRの履歴を参照する。

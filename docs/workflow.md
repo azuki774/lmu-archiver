@@ -36,6 +36,12 @@ capture's observation at most once per player. A legacy results-only file import
 only results; it cannot reconstruct DR/SR. Keep the manifest and source files
 immutable and together.
 
+`lmu-archiver replay` is the bulk form of offline replay: it re-imports every
+complete capture under `--raw-dir`, oldest first. Directories without a manifest
+(partial captures left by failed downloads) are skipped and reported, not errors.
+It accepts the same `--db` and `--raw-dir` options as `sync`; `--json` prints the
+summary as JSON.
+
 ## Duplicate prevention
 
 | Purpose | Mechanism | Scope / behavior |

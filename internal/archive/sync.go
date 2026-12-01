@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/http"
 	"net/url"
 	"os"
@@ -69,82 +70,108 @@ func Sync(ctx context.Context, options SyncOptions) (SyncResult, error) {
 			return result, err
 		}
 	}
-	absolute, err := filepath.Abs(input)
+	parsed, err := parseCapture(input, options.SteamID)
 	if err != nil {
 		return result, err
 	}
-	result.CapturePath = absolute
+	result.CapturePath = parsed.Path
+	result.SteamID = parsed.Player.SteamID
+	result.Events = len(parsed.Events)
+	store, err := storage.Open(ctx, options.DBPath)
+	if err != nil {
+		return result, fmt.Errorf("open database (capture retained at %s): %w", parsed.Path, err)
+	}
+	defer store.Close()
+	result.RatingRecorded, err = store.ImportCapture(ctx, parsed.Player, parsed.Events, parsed.CaptureID, parsed.Rating)
+	if err != nil {
+		return result, fmt.Errorf("save database (capture retained at %s): %w", parsed.Path, err)
+	}
+	return result, nil
+}
+
+// parsedCapture holds decoded, validated capture data ready for database
+// import. It is produced without network access or database writes.
+type parsedCapture struct {
+	Path      string
+	Player    storage.Player
+	Events    []storage.EventData
+	CaptureID string // empty for a manifest-less results JSON file
+	Rating    *storage.RatingSnapshot
+}
+
+// parseCapture decodes a capture directory or results JSON file into importable
+// data. It never contacts the network and never writes the database.
+func parseCapture(input, steamID string) (parsedCapture, error) {
+	var parsed parsedCapture
+	absolute, err := filepath.Abs(input)
+	if err != nil {
+		return parsed, err
+	}
+	parsed.Path = absolute
 	info, err := os.Stat(absolute)
 	if err != nil {
-		return result, fmt.Errorf("read capture: %w", err)
+		return parsed, fmt.Errorf("read capture: %w", err)
 	}
-	player := storage.Player{SteamID: options.SteamID}
+	player := storage.Player{SteamID: steamID}
 	var rating *storage.RatingSnapshot
 	var captureID string
 	resultsPath := absolute
 	if info.IsDir() {
 		var m manifest
 		if err := decodeFile(filepath.Join(absolute, "manifest.json"), &m); err != nil {
-			return result, fmt.Errorf("read capture manifest: %w", err)
+			return parsed, fmt.Errorf("read capture manifest: %w", err)
 		}
 		if m.Version != 1 || m.CaptureID == "" || m.SteamID == "" || m.ObservedAt.IsZero() || m.Results == "" || m.Profile == "" {
-			return result, errors.New("capture manifest is incomplete or unsupported")
+			return parsed, errors.New("capture manifest is incomplete or unsupported")
 		}
-		if options.SteamID != "" && options.SteamID != m.SteamID {
-			return result, errors.New("configured Steam ID does not match capture")
+		if steamID != "" && steamID != m.SteamID {
+			return parsed, errors.New("configured Steam ID does not match capture")
 		}
 		resultsPath, err = captureFile(absolute, m.Results)
 		if err != nil {
-			return result, err
+			return parsed, err
 		}
 		profilePath, err := captureFile(absolute, m.Profile)
 		if err != nil {
-			return result, err
+			return parsed, err
 		}
 		profile, err := os.ReadFile(profilePath)
 		if err != nil {
-			return result, fmt.Errorf("read saved profile: %w", err)
+			return parsed, fmt.Errorf("read saved profile: %w", err)
 		}
 		var observation storage.RatingSnapshot
 		player, observation, _, err = ingest.Profile(profile, m.ObservedAt, profilePath)
 		if err != nil {
-			return result, err
+			return parsed, err
 		}
 		if player.SteamID != m.SteamID {
-			return result, errors.New("saved profile does not match capture Steam ID")
+			return parsed, errors.New("saved profile does not match capture Steam ID")
 		}
 		rating = &observation
 		captureID = m.CaptureID
 	} else if strings.TrimSpace(player.SteamID) == "" {
-		return result, errors.New("results JSON without a manifest requires --steam-id")
+		return parsed, errors.New("results JSON without a manifest requires --steam-id")
 	}
 	file, err := os.Open(resultsPath)
 	if err != nil {
-		return result, fmt.Errorf("read results: %w", err)
+		return parsed, fmt.Errorf("read results: %w", err)
 	}
 	parsedPlayer, events, err := ingest.Results(file, player.SteamID, resultsPath, time.Now().UTC())
 	closeErr := file.Close()
 	if err != nil {
-		return result, fmt.Errorf("ingest results (capture %s): %w", absolute, err)
+		return parsed, fmt.Errorf("ingest results (capture %s): %w", absolute, err)
 	}
 	if closeErr != nil {
-		return result, closeErr
+		return parsed, closeErr
 	}
 	if player.Name == "" {
 		player.Name = parsedPlayer.Name
 	}
-	result.SteamID = player.SteamID
-	result.Events = len(events)
-	store, err := storage.Open(ctx, options.DBPath)
-	if err != nil {
-		return result, fmt.Errorf("open database (capture retained at %s): %w", absolute, err)
-	}
-	defer store.Close()
-	result.RatingRecorded, err = store.ImportCapture(ctx, player, events, captureID, rating)
-	if err != nil {
-		return result, fmt.Errorf("save database (capture retained at %s): %w", absolute, err)
-	}
-	return result, nil
+	parsed.Player = player
+	parsed.Events = events
+	parsed.CaptureID = captureID
+	parsed.Rating = rating
+	return parsed, nil
 }
 
 func captureFile(dir, name string) (string, error) {
@@ -152,6 +179,98 @@ func captureFile(dir, name string) (string, error) {
 		return "", errors.New("capture file paths must be relative to the capture directory")
 	}
 	return filepath.Join(dir, name), nil
+}
+
+// ReplayOptions selects the bulk offline re-import of saved captures.
+type ReplayOptions struct {
+	DBPath string
+	RawDir string
+}
+
+// ReplayFailure records one capture that could not be imported.
+type ReplayFailure struct {
+	Capture string `json:"capture"`
+	Error   string `json:"error"`
+}
+
+// ReplayResult summarizes one replay run. Total counts every candidate
+// directory (with or without manifest.json); imported, failed, and skipped
+// partition it.
+type ReplayResult struct {
+	Total    int             `json:"total"`
+	Imported int             `json:"imported"`
+	Skipped  int             `json:"skipped"`
+	Failed   int             `json:"failed"`
+	Failures []ReplayFailure `json:"failures"`
+}
+
+// Replay imports every complete capture under a raw directory, oldest first
+// (capture directory names start with a timestamp and sort chronologically).
+// It builds no HTTP client and performs no network access. One broken capture
+// does not stop the run: it is recorded in the result summary, including the
+// skipped partial captures that failed downloads leave behind. Only failures
+// that prevent any import, such as an unreadable database, return an error.
+func Replay(ctx context.Context, options ReplayOptions) (ReplayResult, error) {
+	result := ReplayResult{Failures: []ReplayFailure{}}
+	dirs, skipped, err := captureDirs(options.RawDir)
+	if err != nil {
+		return result, err
+	}
+	// Total counts every candidate directory; imported + failed + skipped = total.
+	result.Total = len(dirs) + skipped
+	result.Skipped = skipped
+	if len(dirs) == 0 {
+		return result, nil
+	}
+	store, err := storage.Open(ctx, options.DBPath)
+	if err != nil {
+		return result, err
+	}
+	defer store.Close()
+	for _, dir := range dirs {
+		if err := ctx.Err(); err != nil {
+			return result, err
+		}
+		parsed, err := parseCapture(dir, "")
+		if err == nil {
+			_, err = store.ImportCapture(ctx, parsed.Player, parsed.Events, parsed.CaptureID, parsed.Rating)
+		}
+		if err != nil {
+			result.Failed++
+			result.Failures = append(result.Failures, ReplayFailure{Capture: filepath.Base(dir), Error: err.Error()})
+			continue
+		}
+		result.Imported++
+	}
+	return result, nil
+}
+
+// captureDirs returns the subdirectories of root that hold a manifest.json, in
+// name order, plus the number of skipped subdirectories without a manifest. A
+// missing root is not an error: it yields no captures. Unrelated regular files
+// are ignored; other read failures surface as errors.
+func captureDirs(root string) ([]string, int, error) {
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil, 0, nil
+		}
+		return nil, 0, err
+	}
+	var dirs []string
+	skipped := 0
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			continue
+		}
+		dir := filepath.Join(root, entry.Name())
+		if _, err := os.Stat(filepath.Join(dir, "manifest.json")); errors.Is(err, fs.ErrNotExist) {
+			skipped++
+			continue
+		}
+		dirs = append(dirs, dir)
+	}
+	return dirs, skipped, nil
 }
 
 func download(ctx context.Context, options SyncOptions) (string, error) {
