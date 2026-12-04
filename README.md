@@ -1,5 +1,12 @@
 # lmu-archiver
 
+**⚠️ Development frozen / 開発を凍結しています**
+
+> **This repository is frozen.** No new features will be added, and no further
+> releases are planned. The existing code and tags remain available as-is.
+> 【凍結のお知らせ】本リポジトリの開発は凍結されています。新機能の追加、および
+> 今後のリリースは予定されていません。既存のコードとタグは現状のまま利用できます。
+
 A command-line tool for Le Mans Ultimate, intended to retrieve and archive your
 online racing data under your own control.
 
