@@ -1,5 +1,10 @@
 # lmu-archiver
 
+**⚠️ Development frozen**
+
+> **This repository is frozen.** No new features will be added, and no further
+> releases are planned. The existing code and tags remain available as-is.
+
 A command-line tool for Le Mans Ultimate, intended to retrieve and archive your
 online racing data under your own control.
 
